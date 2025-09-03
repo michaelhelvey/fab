@@ -1,0 +1,11 @@
+[tools]
+rust = "latest"
+
+[env]
+RUST_LOG = "fab=trace,debug"
+
+[tasks.dev]
+run = "cargo r -- build ./example --mode debug"
+
+[tasks.clean]
+run = "rm -rf ./example/target"

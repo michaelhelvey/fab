@@ -1,0 +1,8 @@
+cflags = "-std=c99 $NONEXISTENT_VAR"
+
+[artifacts.fab_example]
+type = "executable"
+src = ["src/exe/*.c"]
+
+[modes.debug]
+cflags = "-O0 -g"

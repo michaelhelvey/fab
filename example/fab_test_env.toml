@@ -1,0 +1,17 @@
+cflags = "-std=c99 $EXTRA_CFLAGS"
+
+[artifacts.fab_example]
+type = "executable"
+src = ["${SRC_DIR}/exe/*.c"]
+depends_on = ["my_lib"]
+ldflags = "-lmy_lib $EXTRA_LDFLAGS"
+
+[artifacts.my_lib]
+type = "static_library"
+src = ["$SRC_DIR/my_lib/*.c"]
+
+[modes.debug]
+cflags = "-O0 -g"
+
+[modes.release]
+cflags = "-03 -march=native"
