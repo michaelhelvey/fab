@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 use std::fs as stdfs;
 
 use argh::FromArgs;
@@ -107,8 +107,8 @@ fn build_artifact(
         &args.mode,
     )?;
 
-    let mut cflags_set: HashSet<String> = HashSet::new();
-    let mut ldflags_set: HashSet<String> = HashSet::new();
+    let mut cflags_set: BTreeSet<String> = BTreeSet::new();
+    let mut ldflags_set: BTreeSet<String> = BTreeSet::new();
 
     // global config flags
     apply_flags!(cflags_set, config.cflags)?;
